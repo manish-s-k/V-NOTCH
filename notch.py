@@ -136,13 +136,23 @@ class NotchWindow(QWidget):
         notification_layout.addLayout(notification_text_layout)
         notification_layout.addStretch()
 
-        # VOLUME SLIDER
+                # VOLUME SLIDER
 
         self.volume_widget = QWidget(self)
 
         volume_layout = QHBoxLayout(self.volume_widget)
-        volume_layout.setContentsMargins(8, 4, 8, 4)
-        volume_layout.setSpacing(0)
+        volume_layout.setContentsMargins(24, 3, 24, 3)
+        volume_layout.setSpacing(12)
+
+        self.volume_icon = QLabel("🔊")
+        self.volume_icon.setFixedWidth(28)
+        self.volume_icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        self.volume_icon.setStyleSheet("""
+            color: white;
+            font-size: 22px;
+            background: transparent;
+        """)
 
         self.volume_slider = QSlider(
             Qt.Orientation.Horizontal
@@ -152,50 +162,46 @@ class NotchWindow(QWidget):
         self.volume_slider.setSingleStep(1)
         self.volume_slider.setPageStep(5)
 
-        # Smaller slider dimensions
-        self.volume_slider.setFixedHeight(24)
-        self.volume_slider.setMaximumWidth(260)
+        self.volume_slider.setMinimumWidth(0)
+        self.volume_slider.setFixedHeight(34)
+
         self.volume_slider.setSizePolicy(
             QSizePolicy.Policy.Expanding,
             QSizePolicy.Policy.Fixed
         )
 
         self.volume_slider.setStyleSheet("""
-            QSlider {
-                background: transparent;
-                border: none;
-            }
+    QSlider {
+        background: transparent;
+        border: none;
+    }
 
-            QSlider::groove:horizontal {
-                height: 14px;
-                border-radius: 7px;
-                background: rgba(190, 190, 190, 220);
-                border: 1px solid rgba(255, 255, 255, 150);
-            }
+    QSlider::groove:horizontal {
+        height: 16px;
+        border-radius: 8px;
+        background: rgba(170, 170, 175, 210);
+        border: 1px solid rgba(255, 255, 255, 70);
+    }
 
-            QSlider::sub-page:horizontal {
-                background: #FFFFFF;
-                border-radius: 7px;
-            }
+    QSlider::sub-page:horizontal {
+        background: #FFFFFF;
+        border-radius: 8px;
+    }
 
-            QSlider::add-page:horizontal {
-                background: rgba(170, 170, 170, 220);
-                border-radius: 7px;
-            }
+    QSlider::add-page:horizontal {
+        background: rgba(165, 165, 170, 210);
+        border-radius: 8px;
+    }
 
-            QSlider::handle:horizontal {
-                background: #FFFFFF;
-                border: 1px solid rgba(0, 0, 0, 30);
-                width: 12px;
-                height: 18px;
-                margin: -3px 0px;
-                border-radius: 7px;
-            }
-
-            QSlider::handle:horizontal:hover {
-                background: #E8F1FF;
-            }
-        """)
+    QSlider::handle:horizontal {
+        background: #FFFFFF;
+        border: none;
+        width: 28px;
+        height: 28px;
+        margin: -6px 0px;
+        border-radius: 14px;
+    }
+""")
 
         self.volume_slider.valueChanged.connect(
             self.on_volume_slider_changed
@@ -209,10 +215,8 @@ class NotchWindow(QWidget):
             self.on_volume_slider_released
         )
 
-        volume_layout.addStretch()
-        volume_layout.addWidget(self.volume_slider)
-        volume_layout.addStretch()
-
+        volume_layout.addWidget(self.volume_icon)
+        volume_layout.addWidget(self.volume_slider, 1)
         # NAVIGATION
 
         self.navigation_widget = QWidget(self)
@@ -359,6 +363,9 @@ class NotchWindow(QWidget):
     # =================================
     # VOLUME CONTROL
     # =================================
+
+    def set_muted(self, muted):
+        self.volume_icon.setText("🔇" if muted else "🔊")
 
     def show_volume_control(self, volume, callback):
 

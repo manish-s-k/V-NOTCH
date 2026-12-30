@@ -214,6 +214,8 @@ class VNotchApp:
                 self.audio_endpoint.GetMute()
             )
 
+            self.notch.set_muted(self.last_muted)
+
             self.volume_timer.start(150)
 
             print("V-Notch volume slider monitoring started.")
@@ -264,6 +266,8 @@ class VNotchApp:
                     self.set_master_volume
                 )
 
+                self.notch.set_muted(current_muted)
+
             self.last_volume = current_volume
             self.last_muted = current_muted
 
@@ -293,6 +297,7 @@ class VNotchApp:
 
             self.last_volume = value
             self.last_muted = False
+            self.notch.set_muted(False)
 
         except Exception as error:
 
